@@ -8,7 +8,7 @@ news_kind: "event"
 category: "research-talk"
 
 date: 2026-11-29
-event_date: 2026-12-03T13:00:00
+event_date: 2026-12-04T12:00:00
 
 presenter: "Vassileios Papageorgiou"
 affiliation: |
