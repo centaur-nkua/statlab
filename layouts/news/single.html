@@ -85,11 +85,15 @@
             </p>
           {{ end }}
 
-          {{ with .Params.affiliation }}
-            <p class="mt-1 text-neutral-500 dark:text-neutral-400">
-              {{ . }}
-            </p>
-          {{ end }}
+    {{ with .Params.affiliation }}
+      <p class="mt-1 text-neutral-500 dark:text-neutral-400">
+        {{ range $i, $line := split (strings.TrimSpace .) "\n" }}
+          {{ if $i }}<br>{{ end }}
+          {{ $line }}
+        {{ end }}
+      </p>
+    {{ end }}
+            
 
         </div>
 
