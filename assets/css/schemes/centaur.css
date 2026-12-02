@@ -1,0 +1,45 @@
+/* CENTAUR Laboratory
+   Steel Blue — Pale Blue — Sand
+*/
+
+:root {
+  /* Neutral: cool off-white and charcoal */
+  --color-neutral: 250, 251, 252;
+  --color-neutral-50: 250, 251, 252;
+  --color-neutral-100: 242, 245, 248;
+  --color-neutral-200: 226, 232, 238;
+  --color-neutral-300: 207, 216, 225;
+  --color-neutral-400: 155, 169, 182;
+  --color-neutral-500: 112, 124, 136;
+  --color-neutral-600: 80, 90, 100;
+  --color-neutral-700: 61, 71, 81;
+  --color-neutral-800: 43, 53, 63;
+  --color-neutral-900: 29, 38, 47;
+  --color-neutral-950: 19, 26, 33;
+
+  /* Primary: steel blue */
+  --color-primary-50: 244, 248, 251;
+  --color-primary-100: 229, 237, 244;
+  --color-primary-200: 201, 218, 231;
+  --color-primary-300: 167, 193, 214;
+  --color-primary-400: 141, 173, 199;
+  --color-primary-500: 99, 139, 173;
+  --color-primary-600: 70, 111, 148;
+  --color-primary-700: 55, 91, 125;
+  --color-primary-800: 43, 71, 100;
+  --color-primary-900: 32, 54, 77;
+  --color-primary-950: 21, 37, 54;
+
+  /* Secondary: sand and ivory */
+  --color-secondary-50: 248, 245, 238;
+  --color-secondary-100: 242, 235, 219;
+  --color-secondary-200: 233, 222, 198;
+  --color-secondary-300: 217, 198, 160;
+  --color-secondary-400: 198, 173, 123;
+  --color-secondary-500: 177, 149, 96;
+  --color-secondary-600: 150, 123, 75;
+  --color-secondary-700: 121, 97, 58;
+  --color-secondary-800: 94, 74, 45;
+  --color-secondary-900: 69, 54, 33;
+  --color-secondary-950: 45, 35, 22;
+}

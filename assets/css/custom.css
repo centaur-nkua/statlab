@@ -1,4 +1,20 @@
 /* ==========================================================
+   CENTAUR DESIGN SYSTEM
+   ========================================================== */
+
+:root {
+  --centaur-steel-blue: #375B7D;
+  --centaur-soft-blue: #8DADC7;
+  --centaur-pale-blue: #E5EDF4;
+
+  --centaur-sand: #D9C6A0;
+  --centaur-ivory: #F8F5EE;
+
+  --centaur-background: #FAFBFC;
+  --centaur-text: #505A64;
+}
+
+/* ==========================================================
    PEOPLE
    ========================================================== */
 
