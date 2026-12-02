@@ -5,7 +5,7 @@ Statistical Learning"
 description: "Research Seminar by Vassileios Papageorgiou"
 
 news_kind: "event"
-category: "research-talk"
+category: "research_talk"
 
 date: 2026-11-29
 event_date: 2026-12-04T12:00:00
