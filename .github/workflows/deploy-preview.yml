@@ -1,0 +1,68 @@
+name: Deploy redesign preview
+
+on:
+  push:
+    branches:
+      - design/redesign
+
+permissions:
+  contents: read
+
+concurrency:
+  group: redesign-preview
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/design/redesign'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      HUGO_VERSION: 0.163.3
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Install Node.js dependencies
+        run: |
+          if [[ -f package-lock.json || -f npm-shrinkwrap.json ]]; then
+            npm ci
+          fi
+
+      - name: Build preview
+        run: |
+          hugo \
+            --gc \
+            --minify \
+            --baseURL https://centaur-nkua.github.io/statlab-redesign/ \
+            --destination public-preview
+
+      - name: Configure preview files
+        run: |
+          touch public-preview/.nojekyll
+          printf 'User-agent: *\nDisallow: /\n' \
+            > public-preview/robots.txt
+
+      - name: Deploy preview
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.PREVIEW_DEPLOY_TOKEN }}
+          external_repository: centaur-nkua/statlab-redesign
+          publish_branch: main
+          publish_dir: ./public-preview
+          force_orphan: false
