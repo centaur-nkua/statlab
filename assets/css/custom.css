@@ -15,6 +15,85 @@
 }
 
 /* ==========================================================
+   GENERAL TYPOGRAPHY AND PAGE STYLING
+   ========================================================== */
+
+html:not(.dark) body {
+  background-color: var(--centaur-background);
+  color: var(--centaur-text);
+}
+
+html:not(.dark) main h1,
+html:not(.dark) main h2,
+html:not(.dark) main h3,
+html:not(.dark) main h4 {
+  color: var(--centaur-steel-blue);
+}
+
+/* Main page titles */
+
+main h1 {
+  letter-spacing: -0.025em;
+}
+
+main h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  background-color: var(--centaur-sand);
+}
+
+/* Text */
+
+html:not(.dark) .prose {
+  --tw-prose-body: var(--centaur-text);
+  --tw-prose-headings: var(--centaur-steel-blue);
+  --tw-prose-links: var(--centaur-steel-blue);
+}
+
+/* Links within text */
+
+html:not(.dark) .prose a {
+  text-decoration-color: var(--centaur-soft-blue);
+  text-underline-offset: 3px;
+}
+
+html:not(.dark) .prose a:hover {
+  text-decoration-color: var(--centaur-steel-blue);
+}
+
+/* Horizontal separators */
+
+html:not(.dark) main hr {
+  border-color: var(--centaur-soft-blue);
+  opacity: 0.5;
+}
+
+/* ==========================================================
+   HEADER AND FOOTER
+   ========================================================== */
+
+html:not(.dark) .main-menu a {
+  color: var(--centaur-steel-blue);
+}
+
+html:not(.dark) .main-menu a:hover {
+  color: #20364D;
+}
+
+html:not(.dark) #site-footer {
+  border-top: 1px solid var(--centaur-soft-blue);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+}
+
+html:not(.dark) #site-footer a:hover {
+  color: var(--centaur-steel-blue);
+}
+
+/* ==========================================================
    PEOPLE
    ========================================================== */
 
@@ -23,7 +102,7 @@
   align-items: flex-start;
   gap: 1.5rem;
   padding: 2rem 0;
-  border-bottom: 1px solid rgb(229 229 229);
+  border-bottom: 1px solid var(--centaur-soft-blue);
 }
 
 .people-photo {
@@ -45,11 +124,15 @@
 }
 
 .people-category-index {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    margin-bottom: 2.5rem;
-    font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 2.5rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  background-color: var(--centaur-pale-blue);
+  border-left: 3px solid var(--centaur-soft-blue);
+  border-radius: 0.25rem;
 }
 
 .people-category-index a {
@@ -66,9 +149,10 @@
 
 .research-index-nav {
   margin: 2.5rem 0;
-  padding: 1.25rem 0;
-  border-top: 1px solid rgb(229 229 229);
-  border-bottom: 1px solid rgb(229 229 229);
+  padding: 1.25rem 1.5rem;
+  background-color: var(--centaur-pale-blue);
+  border-left: 3px solid var(--centaur-soft-blue);
+  border-radius: 0.25rem;
 }
 
 .dark .research-index-nav {
@@ -82,6 +166,8 @@
 .research-index-nav-label {
   display: block;
   margin-bottom: 0.5rem;
+  color: var(--centaur-steel-blue);
+  font-weight: 600;
 }
 
 .research-index-nav-links,
