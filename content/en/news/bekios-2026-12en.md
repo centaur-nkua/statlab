@@ -10,8 +10,7 @@ date: 2026-12-07
 event_date: 2026-12-11T13:00:00
 
 presenter: "Konstantinos Bekios"
-affiliation: |
-   PhD Student, Department of Mathematics NKUA 
+affiliation: PhD Student, Department of Mathematics NKUA 
 
 attendance: "in_person"
 venue: "Centaur, Room B Computer Lab"
