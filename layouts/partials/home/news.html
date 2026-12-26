@@ -6,12 +6,12 @@
 
 <section
   id="news"
-  class="mx-auto max-w-6xl px-6 pb-24"
+  class="home-news mx-auto max-w-6xl px-6"
   aria-labelledby="news-heading"
 >
-  <div class="border-t border-neutral-300 pt-9 dark:border-neutral-700">
+  <div class="home-news-panel">
 
-    <div class="mb-8 flex items-baseline justify-between gap-6">
+    <div class="home-news-heading">
       <h2 id="news-heading" class="text-2xl font-bold">
         {{ if eq .Site.Language.Lang "el" }}
           Νέα και ανακοινώσεις
@@ -36,7 +36,7 @@
 
     {{ if gt (len $displayItems) 0 }}
 
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="home-news-grid">
 
         {{ range $displayItems }}
 

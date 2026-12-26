@@ -1,34 +1,69 @@
 {{ $areasPage := .Site.GetPage "/areas" }}
 
-<article class="home-hero max-w-6xl mx-auto pt-20 pb-24 md:pb-28 px-6">
+<article class="home-hero max-w-6xl mx-auto px-6">
 
   <h1 class="sr-only">{{ .Site.Title }}</h1>
 
-  <!-- Logo -->
-  <img
-    src="{{ relURL .Site.Params.logo }}"
-    alt="CENTAUR"
-    class="home-logo mx-auto max-w-3xl w-full">
+  <!-- CENTAUR identity and separate university affiliation -->
+  <div class="home-branding">
+    <div class="home-brand-primary">
+      <div class="home-brand-symbol">
+        <img src="{{ "images/logo/centaur-icon-wordmark.png" | relURL }}" alt="">
+      </div>
+      <div class="home-brand-copy">
+        <div class="home-brand-wordmark">
+          <img src="{{ "images/logo/centaur-icon-wordmark.png" | relURL }}" alt="CENTAUR">
+        </div>
+        <div class="home-brand-titles">
+          {{ if eq .Site.Language.Lang "el" }}
+            <p>Ερευνητικό Εργαστήριο Στατιστικής Μάθησης και Επιστήμης Αποφάσεων</p>
+            <p>Κέντρο Στατιστικής Υποστήριξης και Στρατηγικής Ανάπτυξης</p>
+          {{ else }}
+            <p>Research Laboratory for Statistical Learning and Decision Science</p>
+            <p>Center for Statistical Support and Strategic Development</p>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+
+    <div class="home-university">
+      <a href="https://www.uoa.gr/" class="home-university-emblem"
+         aria-label="{{ if eq .Site.Language.Lang "el" }}ΕΚΠΑ{{ else }}NKUA{{ end }}">
+        <img src="{{ "images/logo/uoa-blue.jpg" | relURL }}"
+             alt="" width="430" height="556">
+      </a>
+      <div class="home-university-text">
+        {{ if eq .Site.Language.Lang "el" }}
+          <p>Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών</p>
+          <p>Τμήμα Μαθηματικών</p>
+        {{ else }}
+          <p>National and Kapodistrian University of Athens</p>
+          <p>Department of Mathematics</p>
+        {{ end }}
+      </div>
+    </div>
+  </div>
 
   {{ with .Content }}
-    <div class="home-intro mx-auto max-w-3xl mb-12">
+    <div class="home-intro">
       {{ . }}
     </div>
   {{ end }}
     
 
   {{ with $areasPage }}
-    <nav
-      class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-      aria-label="{{ if eq $.Site.Language.Lang "el" }}Ερευνητικές Περιοχές{{ else }}Research Areas{{ end }}">
-      {{ range .RegularPages.ByWeight }}
-        <a
-          href="{{ .RelPermalink }}"
-          class="flex min-h-20 items-center justify-center border border-neutral-300 px-5 py-4 text-center text-lg font-semibold text-neutral-900 no-underline transition-colors hover:bg-neutral-100 hover:underline dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-800">
-          {{ .Title }}
-        </a>
-      {{ end }}
-    </nav>
+    <section class="home-research" aria-labelledby="home-research-heading">
+      <h2 id="home-research-heading">
+        {{ if eq $.Site.Language.Lang "el" }}Ερευνητικές Περιοχές{{ else }}Research Areas{{ end }}
+      </h2>
+      <nav class="home-research-grid" aria-labelledby="home-research-heading">
+        {{ range .RegularPages.ByWeight }}
+          <a href="{{ .RelPermalink }}" class="home-research-link">
+            {{ .Title }}
+          </a>
+        {{ end }}
+      </nav>
+    </section>
   {{ end }}
 
 </article>
