@@ -1,0 +1,14 @@
+{{/* Resolve category pages in the current language; keep the existing URLs. */}}
+{{ $isGreek := eq .Site.Language.Lang "el" }}
+{{ $categories := slice
+  (dict "slug" "research-papers" "description" (cond $isGreek "Επιστημονικές δημοσιεύσεις των μελών του εργαστηρίου σε περιοδικά, πρακτικά συνεδρίων και σειρές ερευνητικών εργασιών." "Scholarly publications by laboratory members in scientific journals, conference proceedings and working paper series."))
+  (dict "slug" "phd-theses" "description" (cond $isGreek "Διδακτορική έρευνα στα επιστημονικά πεδία του εργαστηρίου." "Doctoral research conducted within the scientific areas of the laboratory."))
+  (dict "slug" "msc-theses" "description" (cond $isGreek "Μεταπτυχιακές διπλωματικές εργασίες με επίβλεψη από μέλη του εργαστηρίου." "Master's research supervised by laboratory members."))
+}}
+{{ $resolved := slice }}
+{{ range $category := $categories }}
+  {{ with $.Site.GetPage (printf "/publications/%s" $category.slug) }}
+    {{ $resolved = $resolved | append (merge $category (dict "page" .)) }}
+  {{ end }}
+{{ end }}
+{{ return $resolved }}

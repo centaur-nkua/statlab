@@ -1,12 +1,26 @@
 {{ define "main" }}
 
-  <article class="max-w-prose mx-auto">
+  {{ $isGreek := eq .Site.Language.Lang "el" }}
+  {{ $categories := partial "publication-categories.html" . }}
+  {{ $current := .RelPermalink }}
+
+  <article class="mx-auto max-w-5xl">
 
     <header class="mb-8">
       <h1 class="text-4xl font-extrabold">
         {{ .Title }}
       </h1>
     </header>
+
+    <nav class="publication-category-nav" aria-label="{{ if $isGreek }}Κατηγορίες δημοσιεύσεων{{ else }}Publication categories{{ end }}">
+      <ul class="publication-index-links" role="list">
+        {{ range $categories }}
+          <li>
+            <a href="{{ .page.RelPermalink }}"{{ if eq $current .page.RelPermalink }} aria-current="page"{{ end }}>{{ .page.Title }}</a>
+          </li>
+        {{ end }}
+      </ul>
+    </nav>
 
     {{/* Canonical publication records come from English content */}}
     {{ $englishSite := index (where site.Sites "Language.Lang" "en") 0 }}
@@ -29,25 +43,26 @@
 
     {{/* Year navigation */}}
     {{ if gt (len $years) 0 }}
-      <nav class="mb-10 text-sm">
-        {{ range $i, $year := $years }}
-          {{ if $i }}
-            <span class="mx-2">·</span>
+      <nav class="publication-index-nav publication-year-nav" aria-label="{{ if $isGreek }}Έτη δημοσιεύσεων{{ else }}Publication years{{ end }}">
+        <span class="publication-nav-label">{{ if $isGreek }}Έτος{{ else }}Year{{ end }}</span>
+        <ul class="publication-index-links" role="list">
+          {{ range $year := $years }}
+            <li><a href="#year-{{ $year }}">{{ $year }}</a></li>
           {{ end }}
-
-          <a href="#year-{{ $year }}">
-            {{ $year }}
-          </a>
-        {{ end }}
+        </ul>
       </nav>
+    {{ end }}
+
+    {{ if not $years }}
+      <p>{{ if $isGreek }}Δεν υπάρχουν δημοσιεύσεις σε αυτή την κατηγορία.{{ else }}There are no publications in this category.{{ end }}</p>
     {{ end }}
 
     {{/* Publications grouped by year */}}
     {{ range $year := $years }}
 
-      <section id="year-{{ $year }}" class="mb-10">
+      <section id="year-{{ $year }}" class="publication-year publication-anchor">
 
-        <h2 class="text-2xl font-semibold mb-4">
+        <h2 class="publication-year-title text-2xl font-semibold">
           {{ $year }}
         </h2>
 
@@ -77,11 +92,13 @@
 
         {{ $sortable = sort $sortable "sortAuthor" "asc" }}
 
-        <div class="space-y-5">
+        <div class="publication-list">
 
           {{ range $item := $sortable }}
 
             {{ $publication := $item.page }}
+            {{ $doi := trim ($publication.Params.doi | default "") " \t\r\n" }}
+            {{ $link := trim ($publication.Params.link | default "") " \t\r\n" }}
 
             <div class="publication-item">
 
@@ -89,22 +106,22 @@
                 {{ $publication.Params.citation | markdownify }}
               </p>
 
-              {{ if or $publication.Params.doi $publication.Params.link }}
-                <p class="text-sm mt-1">
+              {{ if or $doi $link }}
+                <p class="publication-item-links">
 
-                  {{ with $publication.Params.doi }}
-                    <a href="{{ . }}" target="_blank" rel="noopener">
+                  {{ with $doi }}
+                    <a href="{{ . }}" target="_blank" rel="noopener noreferrer">
                       DOI
                     </a>
                   {{ end }}
 
-                  {{ if and $publication.Params.doi $publication.Params.link }}
+                  {{ if and $doi $link }}
                     <span class="mx-1">·</span>
                   {{ end }}
 
-                  {{ with $publication.Params.link }}
-                    <a href="{{ . }}" target="_blank" rel="noopener">
-                      Link
+                  {{ with $link }}
+                    <a href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                      {{ if $isGreek }}Σύνδεσμος{{ else }}Link{{ end }}
                     </a>
                   {{ end }}
 

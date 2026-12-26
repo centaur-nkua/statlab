@@ -326,3 +326,127 @@ html:not(.dark) #site-footer a:hover {
   background: rgb(38 38 38);
   border-color: rgb(82 82 82);
 }
+
+/* ==========================================================
+   PUBLICATIONS
+   ========================================================== */
+
+.publication-index-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+  margin: 2rem 0 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--centaur-pale-blue);
+  border-left: 3px solid var(--centaur-soft-blue);
+  border-radius: 0.25rem;
+  color: var(--centaur-steel-blue);
+  font-size: 0.875rem;
+}
+
+.publication-index-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.publication-index-links a {
+  text-decoration: none;
+}
+
+.publication-index-links a:hover,
+.publication-index-links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.publication-category-nav {
+  margin: 0 0 1.5rem;
+  font-size: 0.875rem;
+}
+
+.publication-category-nav a[aria-current="page"] {
+  font-weight: 700;
+  color: var(--centaur-steel-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--centaur-sand);
+  text-underline-offset: 5px;
+}
+
+.publication-nav-label {
+  font-weight: 600;
+}
+
+.publication-anchor {
+  scroll-margin-top: 6rem;
+}
+
+.publication-sections h2 a {
+  text-decoration: none;
+}
+
+.publication-sections h2 a:hover {
+  text-decoration: underline;
+}
+
+.publication-section-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.publication-year {
+  margin-bottom: 2.5rem;
+}
+
+.publication-year-title {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--centaur-soft-blue);
+}
+
+.publication-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.publication-item {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.publication-item-links {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.publication-item-links a {
+  color: var(--centaur-steel-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--centaur-soft-blue);
+  text-underline-offset: 3px;
+}
+
+.publication-item-links a:hover {
+  text-decoration-color: currentColor;
+}
+
+.dark .publication-index-nav {
+  background-color: rgb(38 38 38);
+  border-color: var(--centaur-soft-blue);
+  color: #d7e5f1;
+}
+
+.dark .publication-category-nav a[aria-current="page"],
+.dark .publication-item-links a {
+  color: #b6d2e8;
+}
+
+.dark .publication-year-title {
+  border-color: rgb(82 82 82);
+}

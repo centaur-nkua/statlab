@@ -1,47 +1,36 @@
 {{ define "main" }}
 
-  <article class="max-w-prose mx-auto">
+{{ $isGreek := eq .Site.Language.Lang "el" }}
+{{ $categories := partial "publication-categories.html" . }}
 
-    <header class="mb-8">
-      <h1 class="text-4xl font-extrabold">
-        {{ .Title }}
-      </h1>
-    </header>
+<article class="mx-auto max-w-5xl">
+  <div class="prose prose-neutral dark:prose-invert max-w-none">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}
+      {{ . }}
+    {{ else }}
+      <p>{{ if $isGreek }}Ερευνητικές δημοσιεύσεις, διδακτορικές διατριβές και μεταπτυχιακές διπλωματικές εργασίες που συνδέονται με την επιστημονική δραστηριότητα του CENTAUR.{{ else }}Research publications, doctoral dissertations and master's theses associated with the scientific activities of CENTAUR.{{ end }}</p>
+    {{ end }}
+  </div>
 
-    <div class="space-y-4">
+  <nav class="publication-index-nav" aria-label="{{ if $isGreek }}Κατηγορίες δημοσιεύσεων{{ else }}Publication categories{{ end }}">
+    <ul class="publication-index-links" role="list">
+      {{ range $categories }}
+        <li><a href="#{{ .slug }}">{{ .page.Title }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
 
-      <p>
-        <a href="{{ "publications/research-papers/" | relLangURL }}">
-          {{ if eq .Site.Language.Lang "el" }}
-            Ερευνητικές Δημοσιεύσεις
-          {{ else }}
-            Research Papers
-          {{ end }}
-        </a>
-      </p>
-
-      <p>
-        <a href="{{ "publications/phd-theses/" | relLangURL }}">
-          {{ if eq .Site.Language.Lang "el" }}
-            Διδακτορικές Διατριβές
-          {{ else }}
-            PhD Dissertations
-          {{ end }}
-        </a>
-      </p>
-
-      <p>
-        <a href="{{ "publications/msc-theses/" | relLangURL }}">
-          {{ if eq .Site.Language.Lang "el" }}
-            Μεταπτυχιακές Διπλωματικές Εργασίες
-          {{ else }}
-            MSc Theses
-          {{ end }}
-        </a>
-      </p>
-
-    </div>
-
-  </article>
+  <div class="prose prose-neutral dark:prose-invert max-w-none publication-sections">
+    {{ range $i, $category := $categories }}
+      {{ if $i }}<hr>{{ end }}
+      <section id="{{ $category.slug }}" class="publication-anchor">
+        <h2><a href="{{ $category.page.RelPermalink }}">{{ $category.page.Title }}</a></h2>
+        <p>{{ $category.description }}</p>
+        <p class="publication-section-link"><a href="{{ $category.page.RelPermalink }}">{{ if $isGreek }}Προβολή καταλόγου{{ else }}Browse {{ $category.page.Title }}{{ end }} <span aria-hidden="true">&rarr;</span></a></p>
+      </section>
+    {{ end }}
+  </div>
+</article>
 
 {{ end }}
