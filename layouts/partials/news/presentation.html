@@ -1,6 +1,11 @@
 {{ $newsKind := .Params.news_kind | default "event" }}
 {{ $category := .Params.category | default (cond (eq $newsKind "news") "general" "seminar_session") }}
 
+{{/* Legacy records sometimes set a general category for an event. */}}
+{{ if and (eq $newsKind "event") (eq $category "general") }}
+  {{ $category = "general_event" }}
+{{ end }}
+
 {{ $categoryClass := printf "news-category--%s" (replace $category "_" "-") }}
 {{ if eq $newsKind "news" }}
   {{ $categoryClass = "news-kind--news" }}

@@ -594,6 +594,231 @@ html:not(.dark) #site-footer a:hover {
   border-color: rgb(82 82 82);
 }
 
+/* News listing and detail pages — share the site's surface palette while
+   retaining the existing category-specific accent colors. */
+.news-list {
+  padding-top: 1.25rem;
+  padding-bottom: 3rem;
+}
+
+.news-list-header {
+  margin-bottom: 1.5rem;
+}
+
+.news-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.news-list-card,
+.news-detail {
+  --news-border: var(--centaur-pale-blue);
+}
+
+.news-list-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(1.1rem, 2.5vw, 1.5rem);
+  background: #fff;
+  border: 1px solid var(--news-border);
+  border-top: 4px solid var(--news-accent, var(--centaur-steel-blue));
+  border-radius: 0.375rem;
+  transition: border-color 150ms;
+}
+
+.news-list-card:hover {
+  border-color: var(--news-accent, var(--centaur-steel-blue));
+}
+
+.news-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.news-card-date,
+.news-detail-date {
+  color: var(--centaur-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.news-card-title {
+  color: var(--centaur-steel-blue);
+  font-size: 1.2rem;
+  line-height: 1.35;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.news-card-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.news-card-description {
+  line-height: 1.55;
+  color: var(--centaur-text);
+}
+
+.news-card-speaker {
+  margin-top: 0.25rem;
+}
+
+.news-card-affiliation {
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--centaur-text);
+  white-space: pre-line;
+}
+
+.news-card-venue {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--centaur-pale-blue);
+  color: var(--centaur-text);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.news-detail {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.25rem 0 3rem;
+}
+
+.news-detail-back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--centaur-steel-blue);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.news-detail-back:hover {
+  text-decoration: underline;
+}
+
+.news-detail-header {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #fff;
+  border: 1px solid var(--news-border);
+  border-top: 4px solid var(--news-accent, var(--centaur-steel-blue));
+  border-radius: 0.375rem;
+}
+
+.news-detail-title {
+  margin: 1rem 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.news-detail-speaker {
+  margin-top: 1rem;
+}
+
+.news-detail-event-info {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--centaur-pale-blue);
+  border-left: 3px solid var(--centaur-nkua-blue);
+  border-radius: 0.25rem;
+  color: var(--centaur-text);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.news-detail-event-info:empty {
+  display: none;
+}
+
+.news-detail-event-info p + p {
+  margin-top: 0.45rem;
+}
+
+.news-detail-event-info a,
+.news-detail-pdf a {
+  color: var(--centaur-steel-blue);
+  text-decoration-color: var(--centaur-soft-blue);
+  text-underline-offset: 3px;
+}
+
+.news-detail-pdf {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.news-detail-pdf a {
+  display: inline-block;
+  padding: 0.6rem 0.9rem;
+  background: var(--centaur-ivory);
+  border: 1px solid var(--centaur-sand);
+  border-radius: 0.25rem;
+}
+
+.news-detail-body {
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #fff;
+  border: 1px solid var(--news-border);
+  border-radius: 0.375rem;
+  overflow-wrap: anywhere;
+}
+
+.news-detail-body p {
+  line-height: 1.7;
+}
+
+.dark .news-list-card,
+.dark .news-detail-header,
+.dark .news-detail-body {
+  background: #202b36;
+  --news-border: #41576b;
+}
+
+.dark .news-card-title,
+.dark .news-detail-back,
+.dark .news-detail-event-info a,
+.dark .news-detail-pdf a {
+  color: var(--centaur-pale-blue);
+}
+
+.dark .news-card-date,
+.dark .news-card-description,
+.dark .news-card-affiliation,
+.dark .news-card-venue,
+.dark .news-detail-date,
+.dark .news-detail-event-info {
+  color: #d7e5f1;
+}
+
+.dark .news-card-venue {
+  border-color: #41576b;
+}
+
+.dark .news-detail-event-info {
+  background: #293f56;
+}
+
+.dark .news-detail-pdf a {
+  background: #293f56;
+  border-color: #53738f;
+}
+
+@media (max-width: 700px) {
+  .news-list-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ==========================================================
    PUBLICATIONS
    ========================================================== */
