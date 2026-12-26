@@ -2,11 +2,7 @@
 
   <section class="news-list mx-auto max-w-6xl px-6">
 
-    <header class="news-list-header">
-      <h1 class="text-4xl font-extrabold text-neutral-900 dark:text-neutral">
-        {{ .Title }}
-      </h1>
-    </header>
+    {{ partial "section-banner.html" (dict "page" . "banner" "news") }}
 
 
     {{ $newsItems := sort .Pages "Date" "desc" }}

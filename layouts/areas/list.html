@@ -3,9 +3,8 @@
 {{ $areas := .RegularPages.ByWeight }}
 
 <article class="mx-auto max-w-5xl">
+  {{ partial "section-banner.html" (dict "page" . "banner" "research") }}
   <div class="prose prose-neutral dark:prose-invert max-w-none">
-    <h1>{{ .Title }}</h1>
-
     {{ .Content }}
   </div>
 

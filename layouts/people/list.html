@@ -1,14 +1,11 @@
 {{ define "main" }}
 
-<article class="max-w-5xl mx-auto px-6 py-10">
+<article class="max-w-5xl mx-auto px-6">
 
-  <header class="mb-10">
-    <h1 class="text-4xl font-extrabold">{{ .Title }}</h1>
-
-    {{ with .Params.summary }}
-      <p class="mt-4 text-lg">{{ . }}</p>
-    {{ end }}
-  </header>
+  {{ partial "section-banner.html" (dict "page" . "banner" "people") }}
+  {{ with .Params.summary }}
+    <p class="centaur-section-description">{{ . }}</p>
+  {{ end }}
 
   {{ $lang := .Site.Language.Lang }}
 

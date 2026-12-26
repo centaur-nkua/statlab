@@ -2,9 +2,7 @@
 
 {{ $isGreek := eq .Site.Language.Lang "el" }}
 <article class="mx-auto max-w-5xl collaborations-page">
-  <div class="prose prose-neutral dark:prose-invert max-w-none">
-    <h1>{{ .Title }}</h1>
-  </div>
+  {{ partial "section-banner.html" (dict "page" . "banner" "collaborations") }}
 
   <nav class="collaboration-index-nav" aria-label="{{ if $isGreek }}Κατηγορίες συνεργασιών{{ else }}Collaboration categories{{ end }}">
     <ul class="collaboration-index-links" role="list">

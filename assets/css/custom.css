@@ -1268,3 +1268,80 @@ html:not(.dark) .collaborations-content li strong {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================
+   SECTION BANNERS
+   ========================================================== */
+
+.centaur-section-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  background: var(--centaur-ivory);
+  border: 1px solid var(--centaur-pale-blue);
+  border-radius: 0.375rem;
+  overflow: hidden;
+  margin: 0 auto 1.5rem;
+  min-height: 9.5rem;
+}
+
+.centaur-section-banner-title {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  min-width: 0;
+}
+
+.centaur-section-banner-title h1 {
+  margin: 0;
+  color: var(--centaur-steel-blue);
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+}
+
+.centaur-section-banner-image {
+  display: block;
+  width: 100%;
+  max-width: 31rem;
+  height: auto;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  justify-self: end;
+}
+
+.centaur-section-description {
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+}
+
+.news-list:has(> .centaur-section-banner) {
+  padding-top: 0;
+}
+
+.dark .centaur-section-banner {
+  background: #20364d;
+  border-color: #53738f;
+}
+
+.dark .centaur-section-banner-title h1 {
+  color: var(--centaur-pale-blue);
+}
+
+@media (max-width: 620px) {
+  .centaur-section-banner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    margin-bottom: 1.15rem;
+  }
+
+  .centaur-section-banner-title {
+    padding: 1rem 1.25rem 0.9rem;
+  }
+
+  .centaur-section-banner-image {
+    width: 100%;
+    max-width: none;
+    max-height: 11rem;
+    object-fit: cover;
+  }
+}

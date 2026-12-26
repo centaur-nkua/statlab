@@ -1,0 +1,10 @@
+{{/* Shared bilingual section heading. Banner art is decorative and has no text. */}}
+{{ $banner := .banner }}
+<header class="centaur-section-banner">
+  <div class="centaur-section-banner-title">
+    <h1>{{ .page.Title }}</h1>
+  </div>
+  <img class="centaur-section-banner-image nozoom"
+       src="{{ printf "images/banners/%s.webp" $banner | relURL }}"
+       alt="" width="1500" height="600" fetchpriority="high">
+</header>

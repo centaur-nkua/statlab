@@ -1,9 +1,7 @@
 {{ define "main" }}
 
 <article class="contact-page max-w-5xl mx-auto">
-  <header class="prose prose-neutral dark:prose-invert max-w-none">
-    <h1>{{ .Title }}</h1>
-  </header>
+  {{ partial "section-banner.html" (dict "page" . "banner" "contact") }}
 
   {{/* The existing bilingual Markdown pages use level-three headings for
        the contact-information sections. Keep that content as the source. */}}

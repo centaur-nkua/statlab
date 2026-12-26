@@ -52,12 +52,10 @@
 
 
   <article class="seminars-page mx-auto max-w-6xl px-6 pb-24">
-    <header class="mt-5 mb-8">
-      <h1 class="text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
-      {{ with .Params.description }}
-        <p class="mt-4 text-lg text-neutral-600 dark:text-neutral-400">{{ . }}</p>
-      {{ end }}
-    </header>
+    {{ partial "section-banner.html" (dict "page" . "banner" "seminars") }}
+    {{ with .Params.description }}
+      <p class="centaur-section-description">{{ . }}</p>
+    {{ end }}
     {{ if gt (len $visibleSections) 0 }}
     <nav class="seminar-index-nav"
       aria-label="{{ if eq .Site.Language.Lang "el" }}Κατηγορίες σεμιναρίων{{ else }}Seminar categories{{ end }}">
