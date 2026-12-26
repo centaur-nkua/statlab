@@ -76,22 +76,154 @@ html:not(.dark) main hr {
    HEADER AND FOOTER
    ========================================================== */
 
-html:not(.dark) .main-menu a {
+/* Keep the global menu visually quieter than the section banners. */
+.centaur-site-header {
+  min-height: 3.8rem;
+  padding: 0.6rem 0;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--centaur-soft-blue);
+}
+
+html:not(.dark) .main-menu a,
+html:not(.dark) .centaur-site-header button {
   color: var(--centaur-steel-blue);
 }
 
-html:not(.dark) .main-menu a:hover {
+html:not(.dark) .main-menu a:hover,
+html:not(.dark) .centaur-site-header button:hover {
   color: #20364D;
 }
 
-html:not(.dark) #site-footer {
-  border-top: 1px solid var(--centaur-soft-blue);
-  margin-top: 3rem;
-  padding-top: 1.5rem;
+.centaur-header-brand {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.055em;
+  flex-shrink: 0;
 }
 
-html:not(.dark) #site-footer a:hover {
+.centaur-desktop-menu nav {
+  gap: clamp(0.7rem, 1.25vw, 1.25rem);
+}
+
+.centaur-desktop-menu nav > a {
+  position: relative;
+  padding: 0.4rem 0;
+  white-space: nowrap;
+}
+
+/* Highlight the active top-level section, including its descendant pages. */
+.centaur-site-header[data-section="people"] .centaur-desktop-menu nav > a[href$="/people/"],
+.centaur-site-header[data-section="areas"] .centaur-desktop-menu nav > a[href$="/areas/"],
+.centaur-site-header[data-section="projects"] .centaur-desktop-menu nav > a[href$="/areas/"],
+.centaur-site-header[data-section="research_areas"] .centaur-desktop-menu nav > a[href$="/areas/"],
+.centaur-site-header[data-section="seminars"] .centaur-desktop-menu nav > a[href$="/seminars/"],
+.centaur-site-header[data-section="publications"] .centaur-desktop-menu nav > a[href$="/publications/"],
+.centaur-site-header[data-section="collaborations"] .centaur-desktop-menu nav > a[href$="/collaborations/"],
+.centaur-site-header[data-section="news"] .centaur-desktop-menu nav > a[href$="/news/"],
+.centaur-site-header[data-section="contact"] .centaur-desktop-menu nav > a[href$="/contact/"] {
+  font-weight: 700;
+  box-shadow: inset 0 -3px var(--centaur-sand);
+}
+
+.centaur-site-header[data-home="true"] .centaur-header-brand {
   color: var(--centaur-steel-blue);
+  box-shadow: 0 3px var(--centaur-sand);
+}
+
+/* Mobile navigation typography */
+.centaur-mobile-menu nav > div > a > span[title] {
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+/* The Greek navigation labels need more width than the original breakpoint. */
+@media (max-width: 1099px) {
+  .centaur-site-header .centaur-desktop-menu {
+    display: none;
+  }
+
+  .centaur-site-header .centaur-mobile-menu {
+    display: flex;
+  }
+}
+
+@media (min-width: 1100px) {
+  .centaur-site-header .centaur-desktop-menu {
+    display: flex;
+  }
+
+  .centaur-site-header .centaur-mobile-menu {
+    display: none;
+  }
+}
+
+.centaur-site-footer {
+  margin-top: 2rem;
+  margin-bottom: 1.25rem;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2rem) 1rem;
+  background: var(--centaur-pale-blue);
+  border-top: 3px solid var(--centaur-sand);
+  border-radius: 0.375rem;
+  color: var(--centaur-steel-blue);
+}
+
+.centaur-footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.centaur-footer-identity,
+.centaur-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.centaur-footer-brand {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+
+.centaur-footer-links {
+  overflow-wrap: anywhere;
+}
+
+.centaur-site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.centaur-footer-bottom {
+  margin-top: 1.1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--centaur-soft-blue);
+}
+
+.dark .centaur-site-header {
+  border-color: #53738f;
+}
+
+.dark .centaur-site-header[data-home="true"] .centaur-header-brand {
+  color: var(--centaur-pale-blue);
+}
+
+.dark .centaur-site-footer {
+  background: #20364d;
+  color: var(--centaur-pale-blue);
+}
+
+.dark .centaur-footer-bottom {
+  border-color: #53738f;
 }
 
 /* ==========================================================
