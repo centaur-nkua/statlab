@@ -51,7 +51,7 @@
   {{ end }}
 
 
-  <article class="mx-auto max-w-6xl px-6 pb-24">
+  <article class="seminars-page mx-auto max-w-6xl px-6 pb-24">
     <header class="mt-5 mb-8">
       <h1 class="text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
       {{ with .Params.description }}
@@ -59,13 +59,13 @@
       {{ end }}
     </header>
     {{ if gt (len $visibleSections) 0 }}
-    <nav class="mb-12 text-sm text-neutral-600 dark:text-neutral-400"
+    <nav class="seminar-index-nav"
       aria-label="{{ if eq .Site.Language.Lang "el" }}Κατηγορίες σεμιναρίων{{ else }}Seminar categories{{ end }}">
-      <div class="flex flex-wrap gap-x-5 gap-y-2">
+      <ul class="seminar-index-links" role="list">
         {{ range $visibleSections }}
-          <a href="#{{ .id }}" class="font-semibold hover:underline">{{ if eq $.Site.Language.Lang "el" }}{{ .el }}{{ else }}{{ .en }}{{ end }}</a>
+          <li><a href="#{{ .id }}">{{ if eq $.Site.Language.Lang "el" }}{{ .el }}{{ else }}{{ .en }}{{ end }}</a></li>
         {{ end }}
-      </div>
+      </ul>
     </nav>
     {{ end }}
     {{ range $visibleSections }}
@@ -74,7 +74,7 @@
       {{ $groupHeading := cond $isAcademic "4" "3" }}
       {{ $cardHeading := cond $isAcademic "5" "4" }}
       <section id="{{ .id }}" class="mb-14 scroll-mt-24" aria-labelledby="{{ .id }}-heading">
-        <h2 id="{{ .id }}-heading" class="mb-3 text-2xl font-semibold">{{ if eq $.Site.Language.Lang "el" }}{{ .el }}{{ else }}{{ .en }}{{ end }}</h2>
+        <h2 id="{{ .id }}-heading" class="seminar-section-heading mb-3 text-2xl font-semibold">{{ if eq $.Site.Language.Lang "el" }}{{ .el }}{{ else }}{{ .en }}{{ end }}</h2>
         <p class="mb-6 text-neutral-600 dark:text-neutral-400">{{ if eq $.Site.Language.Lang "el" }}{{ .descriptionEl }}{{ else }}{{ .descriptionEn }}{{ end }}</p>
         {{ if $isAcademic }}
         {{ range $seriesGroups }}
@@ -101,12 +101,12 @@
                   {{ end }}
                 {{ end }}
 
-                <article class="flex h-full flex-col border border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
+                <article class="seminar-card news-category--seminar flex h-full flex-col p-6">
                   <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
                     {{ if eq $.Site.Language.Lang "el" }}{{ $statusEl }}{{ else }}{{ $statusEn }}{{ end }}
                   </p>
 
-                  <h4 class="text-xl font-semibold leading-snug">
+                  <h4 class="seminar-card-title text-xl font-semibold leading-snug">
                     <a href="{{ .RelPermalink }}" class="hover:underline">{{ .Title }}</a>
                   </h4>
 
@@ -128,7 +128,7 @@
 
                   {{ with .Params.eclass_url }}
                     <p class="mt-auto pt-5">
-                      <a href="{{ . }}" class="font-semibold underline" target="_blank" rel="noopener noreferrer">
+                      <a href="{{ . }}" class="seminar-materials-link font-semibold underline" target="_blank" rel="noopener noreferrer">
                         {{ if eq $.Site.Language.Lang "el" }}eClass / Υλικό{{ else }}eClass / Materials{{ end }}
                       </a>
                     </p>
@@ -198,8 +198,7 @@
                   {{ end }}
 
                   <article
-                    class="{{ $presentation.categoryClass }} flex h-full flex-col border border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-700 dark:bg-neutral-800"
-                    style="border-top: 4px solid var(--news-accent);"
+                    class="seminar-card {{ $presentation.categoryClass }} flex h-full flex-col p-6"
                   >
                     <div class="mb-4 flex flex-wrap items-center gap-2">
                       <span class="news-category-badge">{{ $presentation.categoryLabel }}</span>
@@ -217,7 +216,7 @@
                       </time>
                     </p>
 
-                    <h{{ $cardHeading }} class="text-xl font-semibold leading-snug">
+                    <h{{ $cardHeading }} class="seminar-card-title text-xl font-semibold leading-snug">
                       <a href="{{ .RelPermalink }}" class="hover:underline">{{ .Title }}</a>
                     </h{{ $cardHeading }}>
 

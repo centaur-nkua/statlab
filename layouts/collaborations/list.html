@@ -1,0 +1,21 @@
+{{ define "main" }}
+
+{{ $isGreek := eq .Site.Language.Lang "el" }}
+<article class="mx-auto max-w-5xl collaborations-page">
+  <div class="prose prose-neutral dark:prose-invert max-w-none">
+    <h1>{{ .Title }}</h1>
+  </div>
+
+  <nav class="collaboration-index-nav" aria-label="{{ if $isGreek }}Κατηγορίες συνεργασιών{{ else }}Collaboration categories{{ end }}">
+    <ul class="collaboration-index-links" role="list">
+      <li><a href="#academic-collaborations">{{ if $isGreek }}Ακαδημαϊκές Συνεργασίες{{ else }}Academic Collaborations{{ end }}</a></li>
+      <li><a href="#applied-research-partnerships">{{ if $isGreek }}Συνεργασίες Εφαρμοσμένης Έρευνας{{ else }}Applied Research Partnerships{{ end }}</a></li>
+    </ul>
+  </nav>
+
+  <div class="prose prose-neutral dark:prose-invert max-w-none collaborations-content">
+    {{ .Content }}
+  </div>
+</article>
+
+{{ end }}

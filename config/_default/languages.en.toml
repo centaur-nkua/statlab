@@ -4,7 +4,7 @@ contentDir = "content/en"
 locale = "en"
 label = "English"
 weight = 2
-title = "StatLab"
+title = "CENTAUR"
 
 [params]
   displayName = "EN"

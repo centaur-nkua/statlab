@@ -331,7 +331,9 @@ html:not(.dark) #site-footer a:hover {
    PUBLICATIONS
    ========================================================== */
 
-.publication-index-nav {
+.publication-index-nav,
+.seminar-index-nav,
+.collaboration-index-nav {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -345,7 +347,9 @@ html:not(.dark) #site-footer a:hover {
   font-size: 0.875rem;
 }
 
-.publication-index-links {
+.publication-index-links,
+.seminar-index-links,
+.collaboration-index-links {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -355,12 +359,18 @@ html:not(.dark) #site-footer a:hover {
   list-style: none;
 }
 
-.publication-index-links a {
+.publication-index-links a,
+.seminar-index-links a,
+.collaboration-index-links a {
   text-decoration: none;
 }
 
 .publication-index-links a:hover,
-.publication-index-links a:focus-visible {
+.publication-index-links a:focus-visible,
+.seminar-index-links a:hover,
+.seminar-index-links a:focus-visible,
+.collaboration-index-links a:hover,
+.collaboration-index-links a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -436,7 +446,9 @@ html:not(.dark) #site-footer a:hover {
   text-decoration-color: currentColor;
 }
 
-.dark .publication-index-nav {
+.dark .publication-index-nav,
+.dark .seminar-index-nav,
+.dark .collaboration-index-nav {
   background-color: rgb(38 38 38);
   border-color: var(--centaur-soft-blue);
   color: #d7e5f1;
@@ -449,4 +461,89 @@ html:not(.dark) #site-footer a:hover {
 
 .dark .publication-year-title {
   border-color: rgb(82 82 82);
+}
+
+
+/* ==========================================================
+   SEMINARS
+   ========================================================== */
+
+.seminar-index-links a {
+  font-weight: 600;
+}
+
+.seminar-section-heading {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--centaur-soft-blue);
+}
+
+.seminars-page .seminar-card {
+  border: 1px solid var(--centaur-soft-blue);
+  border-top: 4px solid var(--news-accent, var(--centaur-steel-blue));
+  border-radius: 0.25rem;
+  background-color: #fff;
+}
+
+.seminars-page .seminar-card-title,
+.seminars-page .seminar-materials-link {
+  color: var(--centaur-steel-blue);
+}
+
+.seminars-page .seminar-card-title a:hover,
+.seminars-page .seminar-materials-link {
+  text-decoration-color: var(--centaur-soft-blue);
+  text-underline-offset: 3px;
+}
+
+.dark .seminar-section-heading {
+  border-color: rgb(82 82 82);
+}
+
+.dark .seminars-page .seminar-card {
+  border-color: rgb(82 82 82);
+  border-top-color: var(--news-accent, var(--centaur-soft-blue));
+  background-color: rgb(38 38 38);
+}
+
+.dark .seminars-page .seminar-card-title,
+.dark .seminars-page .seminar-materials-link {
+  color: #b6d2e8;
+}
+
+
+/* ==========================================================
+   COLLABORATIONS
+   ========================================================== */
+
+.collaboration-index-links a {
+  font-weight: 600;
+}
+
+.collaborations-content {
+  max-width: 85ch;
+}
+
+.collaborations-content h2 {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--centaur-soft-blue);
+}
+
+.collaborations-content h2:first-child {
+  margin-top: 0;
+}
+
+.collaborations-content h3 {
+  font-size: 1.125rem;
+}
+
+html:not(.dark) .collaborations-content li strong {
+  color: var(--centaur-steel-blue);
+}
+
+.dark .collaborations-content h2 {
+  border-color: rgb(82 82 82);
+}
+
+.dark .collaborations-content li strong {
+  color: #b6d2e8;
 }
