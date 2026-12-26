@@ -1,0 +1,30 @@
+{{ define "main" }}
+
+<article class="contact-page max-w-5xl mx-auto">
+  <header class="prose prose-neutral dark:prose-invert max-w-none">
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  {{/* The existing bilingual Markdown pages use level-three headings for
+       the contact-information sections. Keep that content as the source. */}}
+  {{ $sections := split .RawContent "\n### " }}
+  {{ if gt (len $sections) 1 }}
+    <div class="contact-intro prose prose-neutral dark:prose-invert max-w-none">
+      {{ .RenderString (dict "display" "block") (index $sections 0) }}
+    </div>
+
+    <div class="contact-grid">
+      {{ range after 1 $sections }}
+        <section class="contact-card prose prose-neutral dark:prose-invert max-w-none">
+          {{ $.RenderString (dict "display" "block") (printf "### %s" .) }}
+        </section>
+      {{ end }}
+    </div>
+  {{ else }}
+    <div class="contact-intro prose prose-neutral dark:prose-invert max-w-none">
+      {{ .Content }}
+    </div>
+  {{ end }}
+</article>
+
+{{ end }}
