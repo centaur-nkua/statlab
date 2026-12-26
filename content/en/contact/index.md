@@ -6,7 +6,8 @@ showDate: false
 
 ## CENTAUR
 
-**Center for Statistical Support and Decision Science**  
+**Research Laboratory for Statistical Learning and Decision Science**  
+**Center for Statistical Support and Strategic Development**  
 Department of Mathematics  
 National and Kapodistrian University of Athens
 
